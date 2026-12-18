@@ -1,13 +1,86 @@
-# Delivery checklist
+# Leaf — Implementation Checkpoints
 
-Use the portal clock. At 35 minutes remaining, freeze feature work and focus on the video, handoff and access checks. If time is tight, cut optional polish first.
+Work through M1 to M9 in order. Tick individual items when verified. The IDs point to [REQUIREMENTS.md](REQUIREMENTS.md). Keep the progress log newest first.
 
-- [x] **1 · Scope** — Map the brief to [requirements](REQUIREMENTS.md), choose a stack and document the data model, access rules, review flow and trade-offs.
-- [x] **2 · Foundation** — Scaffold Next.js, TypeScript, Tailwind, Tiptap and Supabase. Configure CI and verify lint, types, tests, export and an initial private deployment (QA-1).
-- [ ] **3 · Persistence** — Apply migrations and policies, seed demo identities and exercise reads, writes, denied access and stale saves (DOC-1, DOC-3, SHARE-1, SHARE-2).
-- [ ] **4 · Workspace and editor** — Build the document list, editor, formatting toolbar, title, save state and recovery flow (DOC-1–3).
-- [ ] **5 · Import and sharing** — Connect file validation and editing, the owner dialog, user switcher and shared list (FILE-1, SHARE-1–2).
-- [ ] **6 · Verification** — Exercise happy paths, failure recovery, keyboard navigation and mobile layout in a browser. Run the automated suite and record results (QA-1).
-- [ ] **7 · Release** — Verify the public deployment in a fresh browser session, including refresh, persistence and sharing (QA-1).
-- [ ] **8 · Package** — Prepare source, instructions, architecture, workflow note and inventory. Disclose limitations and next steps (DEL-1–2).
-- [ ] **9 · Walkthrough and submission** — Record, verify folder and video access, then enter the links and summary before timeout (DEL-3).
+**Repo layout**
+
+- `src/app/` holds the App Router pages and styles.
+- `src/lib/` holds editor configuration, the Supabase client and their tests.
+- `docs/` holds the design, development guides and AI workflow record.
+
+**Status (18 Dec 2026)** — M1 and M2 merged in [PR #1](https://github.com/Brigoliboon/leaf-docs/pull/1). The owner-only preview shows the foundation screen. M3 is next. The project URL and publishable key were verified locally. Anonymous sign-in was disabled at the last check. No Leaf tables or migrations were present.
+
+---
+
+## M1 — Scope and design
+
+- [x] Identify the user, the document handoff and the smallest complete review flow (FR-1 through FR-13).
+- [x] Choose Next.js, TypeScript, Tailwind, Tiptap and Supabase (C-1).
+- [x] Describe ownership, grants, the simulated identity boundary and stale writes in [DESIGN.md](docs/DESIGN.md) (FR-8, FR-11 through FR-13).
+- [x] Separate required deliverables from optional work (C-2 through C-5).
+
+## M2 — Application foundation
+
+- [x] Create the Next.js App Router project, Tailwind styles, Leaf preview and static export (CD-1).
+- [x] Configure the Tiptap schema and test both list types with a heading and inline marks (FR-5, CI-2).
+- [x] Initialize the Supabase client on demand. Test both missing configuration values (NFR-1, CI-2).
+- [x] Document setup and add a GitHub Actions job for lint, types, tests and build (C-2, CI-1, CI-2).
+- [x] Build from a clean install, verify the exported assets and deploy the private preview (CD-1).
+
+## M3 — Persistence and access control
+
+- [x] Verify the Supabase project, inspect existing tables and check the local configuration (C-1).
+- [ ] Enable and verify anonymous sign-in. Reuse the session on refresh (FR-1).
+- [ ] Add a migration for profiles, documents and editor grants. Enforce workspace membership with foreign keys (C-1, FR-13).
+- [ ] Enable row-level security and restrict table and function privileges. Test an unauthenticated caller (FR-13).
+- [ ] Initialize three demo profiles once per workspace. Repeat initialization without adding duplicates (FR-1).
+- [ ] Implement create, list, read and revision-checked save. Validate title and content before writing (FR-2 through FR-8, NFR-1, NFR-3).
+- [ ] Implement owner-only grants. Test duplicate grants, editor saves and rejected grants by editors (FR-11, FR-12).
+- [ ] Test denied reads and writes for a third profile and an independent session using direct calls (FR-13).
+- [ ] Save two drafts from the same revision. Verify only one succeeds and the other cannot overwrite it (FR-8, NFR-3).
+
+## M4 — Workspace and editor
+
+- [ ] Show the active profile and separate owned and shared lists with loading, empty and error states (FR-1, FR-2).
+- [ ] Create, rename and reopen a document by ID (FR-3, FR-4, FR-6).
+- [ ] Connect Tiptap, the toolbar and keyboard controls. Reopen a document containing every supported format (FR-5, NFR-2).
+- [ ] Save title and body together. Show pending, saved and failed states. Retry without losing edits (FR-6, FR-7).
+- [ ] Handle a conflict in two tabs and require confirmation before discarding a draft (FR-8, NFR-3).
+
+## M5 — File import and sharing
+
+- [ ] Explain the import limit next to the picker. Test exactly 256 KiB, one byte over, invalid UTF-8 and an unsupported extension (FR-9, FR-10).
+- [ ] Import multiple lines including literal markup, edit the result and reopen it (FR-5, FR-6, FR-9).
+- [ ] Connect the profile switcher and sharing dialog. Show existing grants and recover from a failed grant (FR-1, FR-11).
+- [ ] Switch profiles after sharing and confirm the recipient can save but cannot share onward (FR-2, FR-12, FR-13).
+
+## M6 — Verification
+
+- [ ] Run `npm run check` and the database access tests against the release candidate (CI-1, CI-2, C-2).
+- [ ] Walk through create, import, save, refresh and sharing at desktop and phone widths using the keyboard (NFR-2).
+- [ ] Interrupt a save, retry it and check that the draft and stored revision are correct (FR-7, NFR-1, NFR-3).
+- [ ] Record observed failures, fixes and remaining gaps in [AI_WORKFLOW.md](docs/AI_WORKFLOW.md) (C-4).
+
+## M7 — Public deployment
+
+- [ ] Prepare the release build with the intended public configuration. Boon publishes the reviewer URL (CD-2).
+- [ ] Open the URL in a fresh browser session. Verify persistence, sharing and isolation without an owner login (CD-2, FR-6, FR-13).
+
+## M8 — Submission package
+
+- [ ] Verify the README from a clean checkout and explain how to switch demo users (C-2).
+- [ ] Prepare the source archive without local configuration or generated build files (C-3).
+- [ ] Finalize the architecture and AI notes. Inventory the folder, limitations and next 2–4 hours in `SUBMISSION.md` (C-3, C-4).
+- [ ] Add the live URL and any required screenshots or GIF to the Drive folder (C-3).
+
+## M9 — Walkthrough and submission
+
+- [ ] Boon records the 3–5 minute walkthrough. Include the video URL in a text file (C-3, C-5).
+- [ ] Check the Drive folder, live product and video links as a reviewer. Enter the video URL and Markdown summary before the portal expires (C-5).
+
+---
+
+## Progress log
+
+- **2026-12-18** — Expanded the foundation checklist into tasks with requirement IDs. Reviewed the Supabase project and found anonymous sign-in disabled. The database remains unchanged (M3, FR-1).
+- **2026-12-18** — [PR #1](https://github.com/Brigoliboon/leaf-docs/pull/1) merged the foundation. [GitHub Actions](https://github.com/Brigoliboon/leaf-docs/actions/runs/50219873276) passed for commit `64a70a3`. The local check passed five tests, and the private deployment succeeded (M1, M2, CI-1, CI-2, CD-1).
