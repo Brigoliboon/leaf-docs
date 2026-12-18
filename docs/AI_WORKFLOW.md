@@ -52,3 +52,7 @@ Codex added [two keyboard workflows](../tests/release.e2e.ts) to exercise the ex
 The tests interrupted the outbound save before it reached Supabase. The local title and body survived. After retry, a fresh read returned the edited content at revision 2. This checks one committed write after creation. It leaves one case open for future testing, where a write commits but the response never reaches the browser.
 
 The tests used Chromium with a keyboard and a simulated file selection. Physical touch devices, other browser engines and the public reviewer URL remain unverified.
+
+## 8. Public release and handoff
+
+I rejected the plain profile dropdown and asked Codex to restore the Forest prototype’s dialog. I also requested borderless editing. I configured the deployment and DNS. Codex used Playwright against the public domain to check the revised dialog, persistence, access denial and keyboard navigation at desktop and phone widths. All five repository workflows and an additional independent-session check passed. The browser runner needed a certificate exception for its environment proxy. A separate HTTPS request with certificate validation returned 200. Physical devices remain untested.

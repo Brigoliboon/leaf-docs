@@ -8,7 +8,7 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 - `src/lib/` holds editor configuration, the Supabase client and their tests.
 - `docs/` holds the design, development guides and AI workflow record.
 
-**Status (18 Dec 2026)** — M1 through M5 are merged. M6 verification passed on the local production export with Supabase. M7 is public deployment and reviewer access verification. Boon handles publication.
+**Status (18 Dec 2026)** — The [public app](https://leaf.boonbrigoli.site/) passed M7. M8 packages the source and reviewer materials. The walkthrough and portal submission remain in M9.
 
 ---
 
@@ -63,15 +63,15 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 
 ## M7 — Public deployment
 
-- [ ] Prepare the release build with the intended public configuration. Boon publishes the reviewer URL (CD-2).
-- [ ] Open the URL in a fresh browser session. Verify persistence, sharing and isolation without an owner login (CD-2, FR-6, FR-13).
+- [x] Prepare the release build with the intended public configuration. Boon publishes the reviewer URL (CD-2).
+- [x] Open the URL in a fresh browser session. Verify persistence, sharing and isolation without an owner login (CD-2, FR-6, FR-13).
 
 ## M8 — Submission package
 
-- [ ] Verify the README from a clean checkout and explain how to switch demo users (C-2).
-- [ ] Prepare the source archive without local configuration or generated build files (C-3).
-- [ ] Finalize the architecture and AI notes. Inventory the folder, limitations and next 2–4 hours in `SUBMISSION.md` (C-3, C-4).
-- [ ] Add the live URL and any required screenshots or GIF to the Drive folder (C-3).
+- [x] Verify the README from a clean checkout and explain how to switch demo users (C-2).
+- [x] Prepare the source archive without local configuration or generated build files (C-3).
+- [x] Finalize the architecture and AI notes. Inventory the folder, limitations and next 2–4 hours in `SUBMISSION.md` (C-3, C-4).
+- [x] Add the live URL and any required screenshots or GIF to the Drive folder (C-3).
 
 ## M9 — Walkthrough and submission
 
@@ -81,6 +81,8 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 ---
 
 ## Progress log
+
+- **2026-12-18** — M7 and M8. Verified the public site in Chromium, including the profile dialog and independent-session denial. A clean checkout of `2ccea14` passed installation and the full offline check. Prepared the [submission guide](SUBMISSION.md), archive, notes and live screenshots (CD-2, C-2 through C-4).
 
 - **2026-12-18** — M6 verified the app from [PR #5](https://github.com/Brigoliboon/leaf-docs/pull/5) at `1ab3cad`. Lint, type checks, 18 offline tests, production export, live database integration and five Chromium tests passed. At both 1280 and 320 px the [keyboard checks](tests/release.e2e.ts) confirmed draft recovery, revision 2 after retry and recipient edits after refresh. See [limitations](docs/AI_WORKFLOW.md#7-m6-release-verification) (FR-7, NFR-1 through NFR-3, CI-1, CI-2).
 - **2026-12-18** — M5 on `feat/m5-import-sharing`. Verified the byte boundary, strict decoding, extension checks and blank files in [unit tests](src/lib/import-text.test.ts). Playwright imported literal markup, retried a failed grant and checked Jamie’s saved edit and Sam’s denied URL. The direct database test verified denied writes and grants (FR-1, FR-2, FR-5, FR-6, FR-9 through FR-13).

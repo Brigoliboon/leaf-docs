@@ -2,6 +2,17 @@
 
 Leaf is a browser editor for small teams. Start an agenda, turn the action items into a numbered list and reopen the same formatted document after a refresh.
 
+## Reviewer links
+
+- [Open the live editor](https://leaf.boonbrigoli.site/)
+- [Browse the Google Drive submission folder](https://drive.google.com/drive/folders/1vkDKg2YbJxSy3FUreOaBwZzYGzUmjlzI)
+- [Read the submission guide](SUBMISSION.md)
+- [Browse the source on GitHub](https://github.com/Brigoliboon/leaf-docs) or [download the source ZIP](https://drive.google.com/file/d/1Yo_qM60mxamlUgGvRWi_KoKxHWG6Gdan/view)
+- [View desktop and mobile screenshots](https://drive.google.com/drive/folders/1T5nWal7kdjzvdtLN8VwIN92RJJ43Df4G)
+- [Read the architecture note](docs/DESIGN.md) and [AI workflow note](docs/AI_WORKFLOW.md)
+
+## Try the demo
+
 **Demo access** — No signup is needed. Leaf creates three profiles in one browser workspace. Use the same tab for this [sharing walkthrough](#try-import-and-sharing). Use synthetic documents.
 
 | Profile | What to demonstrate |
@@ -32,7 +43,7 @@ Click **Alex Rivera** at the bottom of the sidebar to switch profiles. On a phon
 3. Use the sidebar to reopen the document. Press **/** outside a text field to search. On a phone, tap the top-left panel icon to open the drawer.
 4. To check conflict handling, open the same document URL in two tabs. Edit both and save the first. The second tab keeps its draft and offers **Reload latest**. Copy any edits you need before confirming.
 
-The document URL identifies a document inside your browser workspace. Access depends on the session. Clearing site data can lose access. A public reviewer URL is pending M7.
+The document URL identifies a document inside your browser workspace. Clearing site data can lose access. Supabase stores the documents, and the browser holds the anonymous session that can access them.
 
 ### Try import and sharing
 
@@ -51,7 +62,7 @@ The selected profile survives refresh in this tab. All profiles use the same ano
 | Rich text | Tiptap 3 StarterKit with structured JSON |
 | Backend | Supabase Auth and PostgreSQL |
 | Tests | Vitest, Playwright, ESLint and TypeScript |
-| Delivery | GitHub Actions for CI, Next.js static export on Cloudflare-backed Sites |
+| Delivery | GitHub Actions for CI, Next.js static export on Vercel |
 
 ## Architecture
 
