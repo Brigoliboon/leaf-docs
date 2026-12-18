@@ -2,14 +2,14 @@
 
 The [requirements](../REQUIREMENTS.md) define the product. This note explains how one document moves through the system and where access is checked.
 
-**Implemented through M2** — The static preview, editor schema and client configuration exist. The schema below, RPC names and browser flows are proposed contracts for M3–M5. No SQL migration has shipped yet.
+**Implemented through M3** — The [migration](../supabase/migrations/20261218040925_leaf_persistence.sql) defines the schema and six RPCs. The [document store](../src/lib/documents.ts) connects them to Supabase Auth. Browser flows below are planned for M4–M5.
 
 ## Architecture overview
 
 ```mermaid
 flowchart LR
     Host["Static host"] -->|Next.js export| Browser["Browser"]
-    subgraph Planned["Document workflow · M3–M5"]
+    subgraph Planned["Document workflow"]
         Editor["Tiptap editor"]
         Auth["Supabase Auth"]
         RPC["Postgres functions"]
@@ -59,8 +59,8 @@ Initialize the same three profiles on repeated visits. A refresh or simultaneous
 |---|---|---|
 | workspace_id, id | uuid each | Composite primary key |
 | owner_id | uuid | Composite foreign key with `workspace_id` to `profiles` |
-| title | text | Trim and reject blank input |
-| content | jsonb | A Tiptap `doc` tree with supported nodes and marks |
+| title | text | Trim, reject blank input, limit to 160 characters |
+| content | jsonb | A Tiptap `doc` tree with supported nodes and marks, up to 1 MiB of serialized JSON and depth 32 |
 | revision | integer | Start at 1 and increment on a successful save |
 | updated_at | timestamptz | Set by Postgres on creation and save |
 
@@ -89,9 +89,9 @@ The **session** isolates one reviewer from another. The **profile** selects whic
 
 Enable row-level security and deny direct client table access. Expose only the operations below to authenticated sessions. Check workspace membership and document access inside the database. Keep any privileged helpers in a private schema, use a fixed search path and qualify table names. Return the same unavailable result for a missing document and an inaccessible one (FR-13).
 
-## 4. Proposed Supabase RPCs
+## 4. Supabase RPCs
 
-The names describe the intended interface. Use the migration as the final signature when it lands. No operation accepts a caller-supplied workspace ID.
+The public functions run with caller privileges. Private helpers run with owner privileges and must check the session themselves because they bypass RLS. Direct client table grants are revoked. No operation accepts a caller-supplied workspace ID.
 
 | Function | Inputs | Success | Checks |
 |---|---|---|---|
@@ -101,6 +101,8 @@ The names describe the intended interface. Use the migration as the final signat
 | `create_document` | Profile, title, body | Saved document | Owner comes from selected profile |
 | `save_document` | Profile, ID, title, body, expected revision | New revision and saved time | Access, validation and revision |
 | `grant_editor` | Profile, ID, recipient | Current grant | Owner only, same workspace |
+
+Use one store instance per workspace. Calling `open()` restores a session or signs in anonymously, then returns Alex Rivera, Jamie Chen and Sam Patel. Compare each summary’s `owner_id` with the active profile to split the list. Unavailable reads and saves return null. A denied grant returns false. The store translates these results into `DocumentError` with reason `unavailable`. A stale revision returns HTTP 409 and reason `conflict`.
 
 ### Save and conflict handling
 

@@ -1,6 +1,6 @@
 # Leaf — AI workflow
 
-This note covers the foundation through M2. [Implementation checkpoints](../IMPLEMENTATION.md) track work that still needs verification.
+This note covers the foundation through M3. [Implementation checkpoints](../IMPLEMENTATION.md) track work that still needs verification.
 
 ## 1. How the work was divided
 
@@ -13,7 +13,7 @@ Codex generated the project files and tested the proposed rich-text format befor
 | Prompt or problem | Action and result |
 |---|---|
 | Choose the application stack | Codex proposed Vite. Boon chose Next.js, Tailwind, Tiptap and Supabase. Codex replaced the initial scaffold with App Router and static export. Vitest still uses Vite internally. |
-| Keep the review flow small | Codex proposed text import, three simulated profiles and revision checks. The [design](DESIGN.md) records the trade-offs. These features still need implementation. |
+| Keep the review flow small | Codex proposed text import, three simulated profiles and revision checks. The [design](DESIGN.md) records the trade-offs. M3 implemented profiles and revision checks. Import is pending. |
 | Production build could not resolve the Inter stylesheet | Codex inspected the installed package exports, switched to its default stylesheet and reran the full check. |
 | GitHub rejected the first push | Boon updated connector access. Codex confirmed write permission, pushed the branch and verified CI. |
 | The initial docs were too brief | Boon pointed Codex to SignalScape. Codex used its requirements, checkpoints and contributor guides as the reference for this revision. |
@@ -24,4 +24,11 @@ Codex generated the project files and tested the proposed rich-text format befor
 - Two tests reconstructed headings and formatted text inside different list types. One rejected an unsupported node. Two checked missing Supabase settings.
 - Codex checked 11 local asset references. The Sites helper was unavailable, so Codex used the Site's Git remote and a clean build for the owner-only preview. The host reported success.
 - The Supabase project and publishable key were verified separately. The last settings check found anonymous sign-in disabled. No database writes were tested.
-- Browser usability, real persistence, permission checks and public reviewer access remain unverified.
+- Browser usability and public reviewer access remain unverified.
+
+
+## 4. M3 persistence and permissions
+
+Boon enabled anonymous sign-ins after Codex reproduced a disabled-provider error. Codex wrote the migration, applied it via the Supabase connector and exercised the document store using a publishable key. The test restored a session in a second client, checked repeated grants and denied access, and raced two edits against one revision. One succeeded and the other returned a conflict.
+
+Supabase flagged the three policies for allowing anonymous identities under the authenticated role. This is intentional for demo workspaces. All three tables have RLS and no direct client CRUD grants. The private helpers enforce workspace isolation explicitly. The advisor also flagged password leak protection, which this passwordless demo does not exercise, and two newly created indexes with no observed usage.
