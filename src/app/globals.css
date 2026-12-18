@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+  --color-paper: #fafbf7;
+  --color-ink: #192e26;
+  --color-forest: #176347;
+  --color-muted: #51665c;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-forest);
+  outline-offset: 4px;
+}

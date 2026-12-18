@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env*
+!.env.example
+*.local
+*.log
+*.tsbuildinfo
+.DS_Store
+.vercel/
+supabase/.temp/
+supabase/.branches/
+.next/
+out/
+next-env.d.ts
