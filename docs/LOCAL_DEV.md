@@ -62,7 +62,7 @@ npm run build
 npm run test:e2e
 ```
 
-Playwright serves `out/` on port 3184. Set `CHROMIUM_PATH` to use an existing Chromium executable. The [tests](../tests/workspace.e2e.ts) create two anonymous workspaces and three synthetic documents on a successful run. These persist in Supabase. Failure injection is limited to the test browser. Screenshots go to `test-results/`.
+Playwright serves `out/` on port 3184. Set `CHROMIUM_PATH` to use an existing Chromium executable. The [tests](../tests/workspace.e2e.ts) create three anonymous workspaces and four synthetic documents on a successful run. These persist in Supabase. Failure injection is limited to the test browser. Screenshots go to `test-results/`.
 
 ## 4. Inspect a production build
 

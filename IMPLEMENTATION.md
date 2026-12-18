@@ -8,7 +8,7 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 - `src/lib/` holds editor configuration, the Supabase client and their tests.
 - `docs/` holds the design, development guides and AI workflow record.
 
-**Status (18 Dec 2026)** — M1 through M3 are merged. The M4 workspace and editor passed local checks against Supabase. M5 adds text import, profile switching and sharing. The owner-only deployment still shows the foundation screen.
+**Status (18 Dec 2026)** — M1 through M4 are merged. M5 adds import, profile switching and sharing. M6 covers release verification. Boon handles publication.
 
 ---
 
@@ -49,10 +49,10 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 
 ## M5 — File import and sharing
 
-- [ ] Explain the import limit next to the picker. Test exactly 256 KiB, one byte over, invalid UTF-8 and an unsupported extension (FR-9, FR-10).
-- [ ] Import multiple lines including literal markup, edit the result and reopen it (FR-5, FR-6, FR-9).
-- [ ] Connect the profile switcher and sharing dialog. Show existing grants and recover from a failed grant (FR-1, FR-11).
-- [ ] Switch profiles after sharing and confirm the recipient can save but cannot share onward (FR-2, FR-12, FR-13).
+- [x] Explain the import limit next to the picker. Test exactly 256 KiB, one byte over, invalid UTF-8 and an unsupported extension (FR-9, FR-10).
+- [x] Import multiple lines including literal markup, edit the result and reopen it (FR-5, FR-6, FR-9).
+- [x] Connect the profile switcher and sharing dialog. Show existing grants and recover from a failed grant (FR-1, FR-11).
+- [x] Switch profiles after sharing and confirm the recipient can save but cannot share onward (FR-2, FR-12, FR-13).
 
 ## M6 — Verification
 
@@ -82,6 +82,7 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 
 ## Progress log
 
+- **2026-12-18** — M5 on `feat/m5-import-sharing`. Verified the byte boundary, strict decoding, extension checks and blank files in [unit tests](src/lib/import-text.test.ts). Playwright imported literal markup, retried a failed grant and checked Jamie’s saved edit and Sam’s denied URL. The direct database test verified denied writes and grants (FR-1, FR-2, FR-5, FR-6, FR-9 through FR-13).
 - **2026-12-18** — M4 on `feat/m4-workspace-editor`. `npm run check` passed lint, type checking, 14 offline tests and static export. Both [Chromium workflows](tests/workspace.e2e.ts) passed twice against Supabase after fixing title focus. Verified formatted refresh, manual retry, typing during save, confirmed conflict recovery and [phone navigation](docs/images/drawer.png) (FR-1 through FR-8, NFR-1 through NFR-3). Profile switching remains in M5.
 - **2026-12-18** — M3 on `feat/m3-persistence`. Applied [the migration](supabase/migrations/20261218040925_leaf_persistence.sql). After anonymous sign-in was enabled, two independent sessions verified persistence, grants, denial and competing writes with `npm run test:db`. Browser refresh remains an M4 check (FR-1, FR-6, FR-8, FR-11 through FR-13).
 
