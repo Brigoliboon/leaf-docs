@@ -8,7 +8,7 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 - `src/lib/` holds editor configuration, the Supabase client and their tests.
 - `docs/` holds the design, development guides and AI workflow record.
 
-**Status (18 Dec 2026)** — M1 through M4 are merged. M5 adds import, profile switching and sharing. M6 covers release verification. Boon handles publication.
+**Status (18 Dec 2026)** — M1 through M5 are merged. M6 verification passed on the local production export with Supabase. M7 is public deployment and reviewer access verification. Boon handles publication.
 
 ---
 
@@ -56,10 +56,10 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 
 ## M6 — Verification
 
-- [ ] Run `npm run check` and the database access tests against the release candidate (CI-1, CI-2, C-2).
-- [ ] Walk through create, import, save, refresh and sharing at desktop and phone widths using the keyboard (NFR-2).
-- [ ] Interrupt a save, retry it and check that the draft and stored revision are correct (FR-7, NFR-1, NFR-3).
-- [ ] Record observed failures, fixes and remaining gaps in [AI_WORKFLOW.md](docs/AI_WORKFLOW.md) (C-4).
+- [x] Run `npm run check` and the database access tests against the release candidate (CI-1, CI-2, C-2).
+- [x] Walk through create, import, save, refresh and sharing at desktop and phone widths using the keyboard (NFR-2).
+- [x] Interrupt a save, retry it and check that the draft and stored revision are correct (FR-7, NFR-1, NFR-3).
+- [x] Record observed failures, fixes and remaining gaps in [AI_WORKFLOW.md](docs/AI_WORKFLOW.md) (C-4).
 
 ## M7 — Public deployment
 
@@ -82,6 +82,7 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 
 ## Progress log
 
+- **2026-12-18** — M6 verified the app from [PR #5](https://github.com/Brigoliboon/leaf-docs/pull/5) at `1ab3cad`. Lint, type checks, 18 offline tests, production export, live database integration and five Chromium tests passed. At both 1280 and 320 px the [keyboard checks](tests/release.e2e.ts) confirmed draft recovery, revision 2 after retry and recipient edits after refresh. See [limitations](docs/AI_WORKFLOW.md#7-m6-release-verification) (FR-7, NFR-1 through NFR-3, CI-1, CI-2).
 - **2026-12-18** — M5 on `feat/m5-import-sharing`. Verified the byte boundary, strict decoding, extension checks and blank files in [unit tests](src/lib/import-text.test.ts). Playwright imported literal markup, retried a failed grant and checked Jamie’s saved edit and Sam’s denied URL. The direct database test verified denied writes and grants (FR-1, FR-2, FR-5, FR-6, FR-9 through FR-13).
 - **2026-12-18** — M4 on `feat/m4-workspace-editor`. `npm run check` passed lint, type checking, 14 offline tests and static export. Both [Chromium workflows](tests/workspace.e2e.ts) passed twice against Supabase after fixing title focus. Verified formatted refresh, manual retry, typing during save, confirmed conflict recovery and [phone navigation](docs/images/drawer.png) (FR-1 through FR-8, NFR-1 through NFR-3). Profile switching remains in M5.
 - **2026-12-18** — M3 on `feat/m3-persistence`. Applied [the migration](supabase/migrations/20261218040925_leaf_persistence.sql). After anonymous sign-in was enabled, two independent sessions verified persistence, grants, denial and competing writes with `npm run test:db`. Browser refresh remains an M4 check (FR-1, FR-6, FR-8, FR-11 through FR-13).

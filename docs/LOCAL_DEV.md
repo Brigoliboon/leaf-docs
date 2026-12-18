@@ -62,7 +62,13 @@ npm run build
 npm run test:e2e
 ```
 
-Playwright serves `out/` on port 3184. Set `CHROMIUM_PATH` to use an existing Chromium executable. The [tests](../tests/workspace.e2e.ts) create three anonymous workspaces and four synthetic documents on a successful run. These persist in Supabase. Failure injection is limited to the test browser. Screenshots go to `test-results/`.
+Playwright serves `out/` on port 3184. Set `CHROMIUM_PATH` to use an existing Chromium executable. The [tests](../tests/workspace.e2e.ts) create five anonymous workspaces and eight synthetic documents on a successful run. These persist in Supabase. Failure injection is limited to the test browser. Screenshots go to `test-results/`.
+
+### Keyboard and recovery checks
+
+Run `npm run test:e2e -- release` to isolate the [keyboard flows](../tests/release.e2e.ts) at 1280 and 320 CSS pixels. They exercise creation, interrupted save, retry, import, sharing, profile switching and recipient edits. The file chooser opens by keyboard. Playwright supplies the synthetic file.
+
+For a manual pass, use Tab and Shift+Tab to move between controls. Enter moves from the document title into the body. Ctrl+S or ⌘S saves. Outside a text field, press / to focus search, then Shift+Tab and Space to import. Escape closes the sharing dialog. Use the arrow keys on **Switch demo profile**.
 
 ## 4. Inspect a production build
 

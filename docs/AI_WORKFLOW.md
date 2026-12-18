@@ -44,3 +44,11 @@ The screenshots use synthetic content and Chromium viewports. Physical phone tes
 Codex connected the existing database functions to the profile selector and sharing dialog. The import path builds text nodes directly. A browser test used literal markup, verified a saved edit after refresh and retried a failed grant. Jamie could save the shared document and Sam could not open it by URL. The database suite separately checked an editor’s attempt to grant access.
 
 Adding a file input broke the slash shortcut because it focused the first input in the sidebar. The existing keyboard test caught this. Codex narrowed the selector to the search field. Reviewing the first screenshot also exposed an oversized sharing dialog. Its height now follows its content.
+
+## 7. M6 release verification
+
+Codex added [two keyboard workflows](../tests/release.e2e.ts) to exercise the exported application at 1280 and 320 CSS pixels. The first narrow run timed out waiting for a file chooser even though the picker had focus. The isolated rerun passed. The tests now listen before navigating to the picker and activate it with Space. Both widths passed together. The exact cause of the initial timeout remains uncertain.
+
+The tests interrupted the outbound save before it reached Supabase. The local title and body survived. After retry, a fresh read returned the edited content at revision 2. This checks one committed write after creation. It leaves one case open for future testing, where a write commits but the response never reaches the browser.
+
+The tests used Chromium with a keyboard and a simulated file selection. Physical touch devices, other browser engines and the public reviewer URL remain unverified.

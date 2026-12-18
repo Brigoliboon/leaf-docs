@@ -2,7 +2,15 @@
 
 Leaf is a browser editor for small teams. Start an agenda, turn the action items into a numbered list and reopen the same formatted document after a refresh.
 
-**Current build** — M5 includes plain text import and sharing between three demo profiles in one browser. Use synthetic documents. [Release checks](IMPLEMENTATION.md) are next.
+**Demo access** — No signup is needed. Leaf creates three profiles in one browser workspace. Use the same tab for this [sharing walkthrough](#try-import-and-sharing). Use synthetic documents.
+
+| Profile | What to demonstrate |
+|---|---|
+| Alex Rivera | Create a document and grant Jamie access |
+| Jamie Chen | Open the shared document, edit and save |
+| Sam Patel | Check that a teammate without permission cannot open it |
+
+Click **Alex Rivera** at the bottom of the sidebar to switch profiles. On a phone, open the sidebar with the top-left panel icon first. The demo has three fixed profiles. A private window creates a separate workspace.
 
 ## Features
 
