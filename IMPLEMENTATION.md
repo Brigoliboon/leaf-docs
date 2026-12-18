@@ -8,7 +8,7 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 - `src/lib/` holds editor configuration, the Supabase client and their tests.
 - `docs/` holds the design, development guides and AI workflow record.
 
-**Status (18 Dec 2026)** — M1 and M2 merged in [PR #1](https://github.com/Brigoliboon/leaf-docs/pull/1). The owner-only preview shows the foundation screen. M3 is next. The project URL and publishable key were verified locally. Anonymous sign-in was disabled at the last check. No Leaf tables or migrations were present.
+**Status (18 Dec 2026)** — M1 and M2 merged in [PR #1](https://github.com/Brigoliboon/leaf-docs/pull/1). The owner-only preview shows the foundation screen. M3 is implemented and verified through the API. M4 will connect the browser editor.
 
 ---
 
@@ -30,14 +30,14 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 ## M3 — Persistence and access control
 
 - [x] Verify the Supabase project, inspect existing tables and check the local configuration (C-1).
-- [ ] Enable and verify anonymous sign-in. Reuse the session on refresh (FR-1).
-- [ ] Add a migration for profiles, documents and editor grants. Enforce workspace membership with foreign keys (C-1, FR-13).
-- [ ] Enable row-level security and restrict table and function privileges. Test an unauthenticated caller (FR-13).
-- [ ] Initialize three demo profiles once per workspace. Repeat initialization without adding duplicates (FR-1).
-- [ ] Implement create, list, read and revision-checked save. Validate title and content before writing (FR-2 through FR-8, NFR-1, NFR-3).
-- [ ] Implement owner-only grants. Test duplicate grants, editor saves and rejected grants by editors (FR-11, FR-12).
-- [ ] Test denied reads and writes for a third profile and an independent session using direct calls (FR-13).
-- [ ] Save two drafts from the same revision. Verify only one succeeds and the other cannot overwrite it (FR-8, NFR-3).
+- [x] Enable and verify anonymous sign-in. Verify session restoration with a second client (FR-1).
+- [x] Add a migration for profiles, documents and editor grants. Enforce workspace membership with foreign keys (C-1, FR-13).
+- [x] Enable row-level security and restrict table and function privileges. Test an unauthenticated caller (FR-13).
+- [x] Initialize three demo profiles once per workspace. Repeat initialization without adding duplicates (FR-1).
+- [x] Implement create, list, read and revision-checked save. Validate title and content before writing (FR-2 through FR-8, NFR-1, NFR-3).
+- [x] Implement owner-only grants. Test duplicate grants, editor saves and rejected grants by editors (FR-11, FR-12).
+- [x] Test denied reads and writes for a third profile and an independent session using direct calls (FR-13).
+- [x] Save two drafts from the same revision. Verify only one succeeds and the other cannot overwrite it (FR-8, NFR-3).
 
 ## M4 — Workspace and editor
 
@@ -81,6 +81,8 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 ---
 
 ## Progress log
+
+- **2026-12-18** — M3 on `feat/m3-persistence`. Applied [the migration](supabase/migrations/20261218040925_leaf_persistence.sql). After anonymous sign-in was enabled, two independent sessions verified persistence, grants, denial and competing writes with `npm run test:db`. Browser refresh remains an M4 check (FR-1, FR-6, FR-8, FR-11 through FR-13).
 
 - **2026-12-18** — Expanded the foundation checklist into tasks with requirement IDs. Reviewed the Supabase project and found anonymous sign-in disabled. The database remains unchanged (M3, FR-1).
 - **2026-12-18** — [PR #1](https://github.com/Brigoliboon/leaf-docs/pull/1) merged the foundation. [GitHub Actions](https://github.com/Brigoliboon/leaf-docs/actions/runs/50219873276) passed for commit `64a70a3`. The local check passed five tests, and the private deployment succeeded (M1, M2, CI-1, CI-2, CD-1).

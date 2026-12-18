@@ -30,7 +30,14 @@ test -f .env.local || cp .env.example .env.local
 
 Restart the development server after editing the file. Rebuild static exports. The browser can read these values. Never use a service role key, database password or secret API key.
 
-The [client](../src/lib/supabase.ts) initializes on first use. A working preview alone cannot prove that the credentials work. The proposed workspace also needs anonymous sign-in, migrations and database grants. M3 tracks those steps.
+The [client](../src/lib/supabase.ts) initializes on first use. A working preview alone cannot prove that the credentials work. Use a dedicated Supabase project to run the integration test.
+
+1. Enable **Allow anonymous sign-ins** under Authentication and save.
+2. On a new project, run the [M3 migration](../supabase/migrations/20261218040925_leaf_persistence.sql) once in the SQL editor or apply it with your Supabase migration workflow. Skip this if migration `20261218040925` is already present.
+3. Keep `leaf` outside the exposed schemas. The public RPCs are the API. Use the project's matching browser configuration above.
+4. Run `npm run test:db` with Node 24. Each run creates two anonymous accounts, six profiles and one synthetic document. They persist after the test. The test never uses privileged keys.
+
+The integration test checks the API directly. The preview page still has no editor controls.
 
 ## 3. Run checks
 
@@ -38,9 +45,10 @@ The [client](../src/lib/supabase.ts) initializes on first use. A working preview
 |---|---|
 | `npm run lint` | ESLint with zero warnings |
 | `npm run typecheck` | Next.js route types and TypeScript with no output files |
-| `npm test` | Vitest runs once |
+| `npm test` | Offline Vitest suite. Skips the live test |
+| `npm run test:db` | Opt-in live Supabase integration test |
 | `npm run build` | Static HTML and assets in `out/` |
-| `npm run check` | All four steps in order |
+| `npm run check` | Lint, types, offline tests and build |
 
 To run just the document format tests, use `npm test -- src/lib/editor.test.ts`. The [editor tests](../src/lib/editor.test.ts) reconstruct formatted content from JSON. The [client tests](../src/lib/supabase.test.ts) check missing public settings. Neither requires a database.
 
