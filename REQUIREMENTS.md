@@ -111,7 +111,7 @@ The browser receives only a project URL and publishable key. Enforce access in P
 ## 13. Open questions
 
 - Should the editor also autosave? First verify manual save, retry and conflict recovery in two tabs.
-- How should the import handle an empty text file? Decide and test before closing M5.
+
 
 ## 14. Change log
 
@@ -119,5 +119,6 @@ Newest first. Dates use Asia/Manila (UTC+8).
 
 ### 2026-12-18
 
+- M5 treats an empty text file as a new document with one blank paragraph.
 - Split the original acceptance checks into numbered requirements. The old DOC, FILE and SHARE groups map to sections 6.2, 6.3 and 6.4. QA and DEL are covered in sections 7, 10 and 11.
 - [PR #1](https://github.com/Brigoliboon/leaf-docs/pull/1) recorded the initial scope and the choice of editable text import and simulated profiles.

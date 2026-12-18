@@ -6,6 +6,8 @@ Notable changes to Leaf, newest first. See [implementation checkpoints](IMPLEMEN
 
 ### Added
 
+- UTF-8 text import, a tab-specific demo profile selector and owner-only sharing with retry.
+- A browser check for the handoff from owner to editor and denied access for a third profile.
 - Forest workspace with title search, owned and shared lists, responsive navigation and a Tiptap editor.
 - Manual save, retry, unsaved draft protection and confirmed reload after a conflicting edit.
 - Playwright tests against the exported application and Supabase.

@@ -38,3 +38,9 @@ Boon selected the Forest design after comparing three HTML prototypes and asked 
 Codex added [browser tests](../tests/workspace.e2e.ts) for formatting, save, refresh, retry and a two-tab conflict. A repeat run caught the first paragraph landing in the title when typing immediately after Enter. Tiptap delayed focus until the next frame. The editor now focuses the body immediately. A separate test held a save request open, typed more text and checked that a second save was still required.
 
 The screenshots use synthetic content and Chromium viewports. Physical phone testing and access to a public reviewer deployment remain open.
+
+## 6. M5 import and sharing
+
+Codex connected the existing database functions to the profile selector and sharing dialog. The import path builds text nodes directly. A browser test used literal markup, verified a saved edit after refresh and retried a failed grant. Jamie could save the shared document and Sam could not open it by URL. The database suite separately checked an editor’s attempt to grant access.
+
+Adding a file input broke the slash shortcut because it focused the first input in the sidebar. The existing keyboard test caught this. Codex narrowed the selector to the search field. Reviewing the first screenshot also exposed an oversized sharing dialog. Its height now follows its content.

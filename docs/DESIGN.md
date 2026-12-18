@@ -2,7 +2,7 @@
 
 The [requirements](../REQUIREMENTS.md) define the product. This note explains how one document moves through the system and where access is checked.
 
-**Implemented through M4** — The [migration](../supabase/migrations/20261218040925_leaf_persistence.sql) defines the schema and six RPCs. The [document store](../src/lib/documents.ts) connects them to Supabase Auth. The [workspace](../src/app/page.tsx) opens as Alex Rivera. M5 adds import, grants and profile switching to the UI.
+**Implemented through M5** — The [migration](../supabase/migrations/20261218040925_leaf_persistence.sql) defines the schema and six RPCs. The [document store](../src/lib/documents.ts) connects them to Supabase Auth. The [workspace](../src/app/page.tsx) starts as Alex Rivera and restores the active profile from tab storage after checking workspace membership.
 
 ## Architecture overview
 
@@ -141,7 +141,7 @@ The [editor configuration](../src/lib/editor.ts) supports headings 1–3, bold, 
 }
 ```
 
-**Planned for M5** — Check the file extension and byte length before decoding. Decode UTF-8 strictly, normalize line endings and create a paragraph for each line. Keep blank lines. Treat `<b>Hello</b>` as literal characters. Call the same create operation as a blank draft after conversion. The original file is discarded. Validate the resulting structure and size again at the database boundary (FR-9, FR-10).
+[Text import](../src/lib/import-text.ts) accepts an empty file as one blank paragraph. Check the file extension and byte length before decoding. Decode UTF-8 strictly, normalize line endings and create a paragraph for each line. Keep blank lines. Treat `<b>Hello</b>` as literal characters. Call the same create operation as a blank draft after conversion. The original file is discarded. Validate the resulting structure and size again at the database boundary (FR-9, FR-10).
 
 ## 6. Browser behavior
 
@@ -149,8 +149,8 @@ The [editor configuration](../src/lib/editor.ts) supports headings 1–3, bold, 
 - **Editor** — The [editor](../src/components/editor.tsx) keeps title and body edits local. The toolbar uses the active Tiptap selection. Focus mode moves Save to the footer.
 - **Save** — Each edit advances a local counter. A successful write acknowledges only the counter captured when the request began. Later edits remain unsaved. The [reducer](../src/lib/workspace.ts) keeps a conflict visible even if the writer continues typing. Reopening resets editor history after the read succeeds.
 - **Recovery** — Confirm before replacing an unsaved draft. The browser can warn before leaving the page. Unsaved work lives in memory and may be lost if the tab closes. Use Save before leaving.
-- **Sharing in M5** — Show existing recipients. Switch to the recipient to demonstrate access, then to the third profile to verify denial. Check the same rules through the API.
+- **Sharing** — Show existing recipients. Switch to the recipient to demonstrate access, then to the third profile to verify denial. Check the same rules through the API.
 
 ## 7. Open decisions
 
-Choose an empty-file policy and evaluate autosave after manual recovery works. See [open questions](../REQUIREMENTS.md#13-open-questions). Real-time merging and cross-device sign-in remain outside this release.
+Evaluate autosave after manual recovery works. See [open questions](../REQUIREMENTS.md#13-open-questions). Real-time merging and cross-device sign-in remain outside this release.

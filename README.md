@@ -2,22 +2,22 @@
 
 Leaf is a browser editor for small teams. Start an agenda, turn the action items into a numbered list and reopen the same formatted document after a refresh.
 
-**Current build** — M4 connects the editor to Supabase. The active demo profile is Alex Rivera. Text import, profile switching and sharing controls are [next in M5](IMPLEMENTATION.md).
+**Current build** — M5 includes plain text import and sharing between three demo profiles in one browser. Use synthetic documents. [Release checks](IMPLEMENTATION.md) are next.
 
 ## Features
 
 | Workflow | First release | Current status |
 |---|---|---|
 | Write | Create, rename, format and reopen a document | Working in the editor |
-| Import | Turn a UTF-8 `.txt` file up to 256 KiB into editable paragraphs | Planned for M5 |
-| Share | Grant edit access and switch between owned and shared lists | Lists working. Grant and switch controls planned for M5 |
+| Import | Turn a UTF-8 `.txt` file up to 256 KiB into editable paragraphs | Working in the sidebar |
+| Share | Grant edit access and switch between owned and shared lists | Owner grants and profile switching working |
 | Save | Keep formatting across refresh and detect stale saves | Manual save, retry and conflict recovery working |
 
 ## App preview
 
 ![Leaf editor showing a saved launch brief, the formatting toolbar and the document list](docs/images/desktop.png)
 
-[Phone editor](docs/images/mobile.png) · [Document drawer](docs/images/drawer.png)
+[Sharing dialog](docs/images/share.png) · [Phone editor](docs/images/mobile.png) · [Document drawer](docs/images/drawer.png)
 
 1. Choose **New document**, type the title, then press Enter to write.
 2. Format a heading, add a list and choose **Save** or press Ctrl+S (⌘S on Mac). Wait for **Saved** before refreshing.
@@ -25,6 +25,15 @@ Leaf is a browser editor for small teams. Start an agenda, turn the action items
 4. To check conflict handling, open the same document URL in two tabs. Edit both and save the first. The second tab keeps its draft and offers **Reload latest**. Copy any edits you need before confirming.
 
 The document URL identifies a document inside your browser workspace. Access depends on the session. Clearing site data can lose access. A public reviewer URL is pending M7.
+
+### Try import and sharing
+
+1. Start as **Alex Rivera**. Use the upload icon beside **New document** to choose a UTF-8 `.txt` file up to 256 KiB. Leaf creates a saved document named after the file. Blank lines remain, markup stays literal and an empty file opens as a blank page. The original file is discarded. The resulting document must also fit the 1 MiB structured content limit.
+2. Edit and save. Open **Share** and choose **Add editor** beside **Jamie Chen**.
+3. Select Jamie from the profile menu at the bottom of the sidebar. Find the document under **Shared with me**, edit it, save and refresh. Jamie can edit but only the owner can grant access.
+4. Switch to **Sam Patel** to check that the document is hidden. Switch back to Alex to see Jamie’s saved edits.
+
+The selected profile survives refresh in this tab. All profiles use the same anonymous session. This simulates teammate permissions for a reviewer. Separate browsers get independent workspaces.
 
 ## Stack
 

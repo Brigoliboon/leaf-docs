@@ -1,5 +1,12 @@
 import Image from "next/image";
-import { FileText, Plus, Search, X } from "lucide-react";
+import {
+  Upload,
+  ChevronsUpDown,
+  FileText,
+  Plus,
+  Search,
+  X,
+} from "lucide-react";
 import { useState } from "react";
 import mark from "@/app/icon.svg";
 import type { Profile, Summary } from "@/lib/documents";
@@ -11,6 +18,8 @@ type Props = {
   documents: Summary[];
   current?: string;
   onOpen: (id: string) => void;
+  onImport: (file: File) => void;
+  onSwitch: (profile: Profile) => void;
   onNew: () => void;
   onClose?: () => void;
 };
@@ -21,6 +30,8 @@ export function Sidebar({
   documents,
   current,
   onOpen,
+  onImport,
+  onSwitch,
   onNew,
   onClose,
 }: Props) {
@@ -73,10 +84,28 @@ export function Sidebar({
         )}
       </div>
       <div className="rail">
-        <button className="primary w-full" onClick={onNew}>
-          <Plus />
-          New document
-        </button>
+        <div className="flex gap-2">
+          <button className="primary grow" onClick={onNew}>
+            <Plus />
+            New document
+          </button>
+          <label className="picker" title="Import text">
+            <Upload />
+            <input
+              aria-label="Import text"
+              type="file"
+              accept=".txt"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = "";
+                if (file) onImport(file);
+              }}
+            />
+          </label>
+        </div>
+        <small className="mt-2 text-center">
+          Import UTF-8 .txt · Up to 256 KiB
+        </small>
         <label className="search">
           <Search />
           <input
@@ -92,13 +121,28 @@ export function Sidebar({
         {section("Shared with me", shared, "No one has shared a document yet.")}
       </div>
       <div className="landscape" aria-hidden="true" />
-      <div className="profile">
+      <label className="profile">
         <span className="avatar">{initials(actor.display_name)}</span>
         <div>
           {actor.display_name}
-          <small>Demo profile</small>
+          <small>Switch demo profile</small>
         </div>
-      </div>
+        <ChevronsUpDown className="ml-auto" />
+        <select
+          aria-label="Switch demo profile"
+          value={actor.id}
+          onChange={(e) => {
+            const p = profiles.find((item) => item.id === e.target.value);
+            if (p) onSwitch(p);
+          }}
+        >
+          {profiles.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.display_name}
+            </option>
+          ))}
+        </select>
+      </label>
     </aside>
   );
 }

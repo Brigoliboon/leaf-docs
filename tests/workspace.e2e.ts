@@ -18,7 +18,7 @@ test("formats, saves, reopens and searches at desktop and phone widths", async (
   await page.goto("/");
   await expect(page.getByText("A fresh page")).toBeVisible();
   await expect(
-    page.getByRole("complementary").getByText("Alex Rivera"),
+    page.getByRole("complementary").getByText(/Alex RiveraSwitch demo profile/),
   ).toBeVisible();
   await create(page);
   const url = page.url();
@@ -185,4 +185,93 @@ test("keeps drafts on load, validation, request and revision failures", async ({
   await reload.click();
   await expect(title(second)).toHaveValue("Latest");
   await saved(second);
+});
+
+test("imports literal text and grants a teammate edit access", async ({
+  page,
+}, info) => {
+  await page.goto("/");
+  const nav = page.getByRole("complementary");
+  const picker = nav.getByLabel("Import text");
+  const choose = (name: string) =>
+    picker.setInputFiles({
+      name,
+      mimeType: "text/plain",
+      buffer: Buffer.from("<b>Agenda</b>\r\n\r\nReview goals"),
+    });
+  await choose("Agenda.md");
+  await expect(
+    page.getByText("Choose a plain text file ending in .txt."),
+  ).toBeVisible();
+  await choose("Agenda.txt");
+  await expect(title(page)).toHaveValue("Agenda");
+  const lines = content(page).locator("p");
+  await expect(lines).toHaveText(["<b>Agenda</b>", "", "Review goals"]);
+  await content(page).press("Control+End");
+  await page.keyboard.insertText(" today");
+  await button(page, "Save").click();
+  await saved(page);
+  await page.reload();
+  await expect(lines).toHaveText(["<b>Agenda</b>", "", "Review goals today"]);
+  const url = page.url();
+  await button(page, "Share").click();
+  const add = button(page, "Give edit access to Jamie Chen");
+  await page.route(
+    "**/rpc/grant_editor",
+    (route) =>
+      route.fulfill({ status: 400, json: { message: "test failure" } }),
+    { times: 1 },
+  );
+  await add.click();
+  await expect(page.getByText(/Couldn’t share/)).toBeVisible();
+  await add.click();
+  await expect(
+    page
+      .getByRole("dialog")
+      .locator(".person")
+      .filter({ hasText: /Jamie ChenEditor/ }),
+  ).toBeVisible();
+  await button(page, "Close sharing").click();
+  await page.reload();
+  await button(page, "Share").click();
+  await expect(
+    page
+      .getByRole("dialog")
+      .locator(".person")
+      .filter({ hasText: /Jamie ChenEditor/ }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCSS("position", "fixed");
+  expect((await page.getByRole("dialog").boundingBox())!.height).toBeLessThan(
+    500,
+  );
+  await page.screenshot({ path: info.outputPath("share.png") });
+  await button(page, "Close sharing").click();
+  const change = (label: string) =>
+    nav.getByRole("combobox").selectOption({ label });
+  await change("Jamie Chen");
+  await expect(
+    nav
+      .locator("section")
+      .filter({ hasText: "Shared with me" })
+      .getByText("Agenda"),
+  ).toBeVisible();
+  await page.reload();
+  await expect(lines.last()).toHaveText("Review goals today");
+  await expect(button(page, "Share")).toHaveCount(0);
+  await title(page).fill("Team agenda");
+  await button(page, "Save").click();
+  await saved(page);
+  await change("Sam Patel");
+  await expect(page.getByText("A fresh page")).toBeVisible();
+  await page.goto(url);
+  await expect(
+    page.getByText("This document is unavailable in your workspace."),
+  ).toBeVisible();
+  await expect(title(page)).toHaveCount(0);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await button(page, "Toggle documents").click();
+  await change("Alex Rivera");
+  await expect(title(page)).toHaveValue("Team agenda");
+  await button(page, "Share").click();
+  await expect(button(page, "Give edit access to Sam Patel")).toBeInViewport();
 });

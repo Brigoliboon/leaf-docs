@@ -33,6 +33,7 @@ type Props = {
   focus: boolean;
   toggleFocus: () => void;
   fresh: boolean;
+  share: React.ReactNode;
   children: React.ReactNode;
 };
 
@@ -48,6 +49,7 @@ export function DocumentEditor({
   focus,
   toggleFocus,
   fresh,
+  share,
   children,
 }: Props) {
   const [title, setTitle] = useState(doc.title);
@@ -116,7 +118,7 @@ export function DocumentEditor({
   const shortcut = useEffectEvent((event: KeyboardEvent) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "s") {
       event.preventDefault();
-      void save();
+      if (!document.querySelector("dialog[open]")) void save();
     }
   });
   useEffect(() => {
@@ -171,6 +173,7 @@ export function DocumentEditor({
                   : ""}
           </span>
           {action}
+          {share}
         </header>
       )}
       {!focus && editor && <Toolbar editor={editor} />}

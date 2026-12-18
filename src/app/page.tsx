@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { LoaderCircle, PanelLeft, Plus, X } from "lucide-react";
 import { useEffect, useReducer, useRef, useState } from "react";
+import { importText, ImportError } from "@/lib/import-text";
+import { Share } from "@/components/share";
 import { Sidebar } from "@/components/sidebar";
 import { DocumentEditor } from "@/components/editor";
 import {
@@ -19,6 +21,7 @@ type Store = ReturnType<typeof documentStore>;
 type WorkspaceData = {
   store: Store;
   profiles: Profile[];
+  profile: Profile;
   documents: Summary[];
   initial?: LeafDocument;
   warning?: string;
@@ -28,10 +31,12 @@ let client: Store | undefined;
 async function loadWorkspace(): Promise<WorkspaceData> {
   const store = (client ??= documentStore());
   const profiles = await store.open();
-  const actor = profiles[0].id;
+  const selected = sessionStorage.getItem("leaf.profile");
+  const profile = profiles.find((p) => p.id === selected) ?? profiles[0];
+  const actor = profile.id;
   const documents = await store.list(actor);
   const id = new URL(location.href).searchParams.get("doc") ?? documents[0]?.id;
-  const data = { store, profiles, documents };
+  const data = { store, profiles, documents, profile };
   if (!id) return data;
   if (!documents.some((d) => d.id === id))
     return {
@@ -95,8 +100,9 @@ function Workspace({
   documents,
   initial,
   warning,
+  profile,
 }: WorkspaceData) {
-  const actor = profiles[0];
+  const [actor, setActor] = useState(profile);
   const [list, setList] = useState(documents);
   const [doc, setDoc] = useState(initial);
   const [version, setVersion] = useState(0);
@@ -120,6 +126,7 @@ function Workspace({
   }, [dirty]);
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
+      if (document.querySelector(".sharing[open]")) return;
       if (e.key === "Escape") setFocus(false);
       if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey || busy) return;
       if (
@@ -133,7 +140,9 @@ function Workspace({
       if (matchMedia("(max-width: 860px)").matches) drawer.current?.showModal();
       requestAnimationFrame(() =>
         document
-          .querySelector<HTMLInputElement>("dialog[open] input, .desktop input")
+          .querySelector<HTMLInputElement>(
+            "dialog[open] input[type=search], .desktop input[type=search]",
+          )
           ?.focus(),
       );
     }
@@ -152,30 +161,53 @@ function Workspace({
       ].sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at)),
     );
   }
-  async function open(id?: string) {
-    if (busy || state.saving) return;
+  async function open(id?: string, file?: File, as?: Profile) {
+    if (busy) return;
+    if (state.saving) {
+      drawer.current?.close();
+      setError("Wait for the save to finish and try again.");
+      return;
+    }
     if (dirty && !window.confirm("Discard your unsaved changes?")) return;
     drawer.current?.close();
     setBusy(true);
     setError("");
     try {
-      const next = id
-        ? await store.read(actor.id, id)
-        : await store.create(actor.id, {
-            title: nextTitle(list),
-            content: { type: "doc", content: [{ type: "paragraph" }] },
-          });
-      update(next);
-      setFresh(!id);
+      let next: LeafDocument | undefined;
+      if (as) {
+        // Commit the switch only once both calls succeed. Keep the previous draft on failure.
+        const items = await store.list(as.id);
+        const target = items.find((item) => item.id === doc?.id) ?? items[0];
+        next = target ? await store.read(as.id, target.id) : undefined;
+        sessionStorage.setItem("leaf.profile", as.id);
+        setActor(as);
+        setList(items);
+        setDoc(next);
+      } else {
+        next = id
+          ? await store.read(actor.id, id)
+          : await store.create(
+              actor.id,
+              file
+                ? await importText(file)
+                : {
+                    title: nextTitle(list),
+                    content: { type: "doc", content: [{ type: "paragraph" }] },
+                  },
+            );
+        update(next);
+      }
+      setFresh(!id && !file && !as);
       // Remount only on open or explicit reload. Saving must keep selection and undo history.
       setVersion((n) => n + 1);
       dispatch({ type: "reset" });
       const url = new URL(location.href);
-      url.searchParams.set("doc", next.id);
+      if (next) url.searchParams.set("doc", next.id);
+      else url.searchParams.delete("doc");
       history.replaceState(history.state, "", url);
     } catch (err) {
       setError(
-        err instanceof DocumentError
+        err instanceof ImportError || err instanceof DocumentError
           ? err.message
           : "Couldn’t open the document. Try again.",
       );
@@ -190,6 +222,8 @@ function Workspace({
     documents: list,
     current: doc?.id,
     onOpen: open,
+    onImport: (file: File) => open(undefined, file),
+    onSwitch: (as: Profile) => open(undefined, undefined, as),
     onNew: () => open(),
   };
   const toggle = (
@@ -220,11 +254,15 @@ function Workspace({
             if (e.target === drawer.current) drawer.current.close();
           }}
         >
-          <Sidebar {...nav} onClose={() => drawer.current?.close()} />
+          <Sidebar
+            key={actor.id}
+            {...nav}
+            onClose={() => drawer.current?.close()}
+          />
         </dialog>
         {!focus && !collapsed && (
           <div className="desktop">
-            <Sidebar {...nav} />
+            <Sidebar key={actor.id} {...nav} />
           </div>
         )}
         <main className="flex min-w-0 flex-1 flex-col">
@@ -239,6 +277,19 @@ function Workspace({
           {doc ? (
             <DocumentEditor
               key={version}
+              share={
+                actor.id === doc.owner_id ? (
+                  <Share
+                    actor={actor.id}
+                    doc={doc}
+                    profiles={profiles}
+                    store={store}
+                    dirty={dirty}
+                  />
+                ) : (
+                  <span className="role">Editor</span>
+                )
+              }
               doc={doc}
               actor={actor.id}
               owner={
