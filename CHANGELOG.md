@@ -1,0 +1,17 @@
+# Changelog
+
+Notable changes to Leaf, newest first. See [implementation checkpoints](IMPLEMENTATION.md#progress-log) for individual tasks and verification evidence.
+
+## Unreleased
+
+### Added
+
+- A Next.js preview with Leaf branding, Tailwind styles and a static production export ([PR #1](https://github.com/Brigoliboon/leaf-docs/pull/1)).
+- A Tiptap schema and tests for headings, bold, italic, underline, bulleted and numbered lists.
+- A Supabase client that initializes on demand and reports missing public configuration.
+- GitHub Actions checks for lint, types, tests and production builds.
+
+### Documentation
+
+- Organized the first release around requirement IDs, milestone checklists and a dated progress log.
+- Documented the planned database structure, permissions, revision checks and file import behavior. Added setup, CI and deployment guides.
