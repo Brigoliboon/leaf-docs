@@ -1,5 +1,7 @@
 # Leaf
 
+[Open the live editor](https://leaf.boonbrigoli.site/) · [Submission guide](SUBMISSION.md)
+
 Leaf is a browser editor for small teams. Start an agenda, turn the action items into a numbered list and reopen the same formatted document after a refresh.
 
 **Demo access** — No signup is needed. Leaf creates three profiles in one browser workspace. Use the same tab for this [sharing walkthrough](#try-import-and-sharing). Use synthetic documents.
@@ -32,7 +34,7 @@ Click **Alex Rivera** at the bottom of the sidebar to switch profiles. On a phon
 3. Use the sidebar to reopen the document. Press **/** outside a text field to search. On a phone, tap the top-left panel icon to open the drawer.
 4. To check conflict handling, open the same document URL in two tabs. Edit both and save the first. The second tab keeps its draft and offers **Reload latest**. Copy any edits you need before confirming.
 
-The document URL identifies a document inside your browser workspace. Access depends on the session. Clearing site data can lose access. A public reviewer URL is pending M7.
+The document URL identifies a document inside your browser workspace. Clearing site data can lose access. Supabase stores the documents, and the browser holds the anonymous session that can access them.
 
 ### Try import and sharing
 
@@ -51,7 +53,7 @@ The selected profile survives refresh in this tab. All profiles use the same ano
 | Rich text | Tiptap 3 StarterKit with structured JSON |
 | Backend | Supabase Auth and PostgreSQL |
 | Tests | Vitest, Playwright, ESLint and TypeScript |
-| Delivery | GitHub Actions for CI, Next.js static export on Cloudflare-backed Sites |
+| Delivery | GitHub Actions for CI, Next.js static export on Vercel |
 
 ## Architecture
 

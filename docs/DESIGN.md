@@ -6,6 +6,8 @@ The [requirements](../REQUIREMENTS.md) define the product. This note explains ho
 
 ## Architecture overview
 
+I prioritized a reliable handoff between writers. Tiptap preserves the document structure, Postgres checks each write, and a revision number lets the second writer recover from a stale save. Manual saves keep the handoff visible. The demo profiles let a reviewer exercise all three permission states without registering accounts. This model is suitable for a sandbox because anyone with the session can switch profiles.
+
 ```mermaid
 flowchart LR
     Host["Static host"] -->|Next.js export| Browser["Browser"]
