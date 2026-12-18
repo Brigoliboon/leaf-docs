@@ -5,6 +5,7 @@ Leaf is a browser editor for small teams. Start an agenda, turn the action items
 ## Reviewer links
 
 - [Open the live editor](https://leaf.boonbrigoli.site/)
+- [Leaf Forest branding and editor design in Figma](https://www.figma.com/design/fs48lKhUgEIxjp78R0tVur/Leaf-%E2%80%94-Forest-%C2%B7-Brand---Editor?node-id=0-1&t=waYGkJfNzVrgIOW0-0)
 - [Browse the Google Drive submission folder](https://drive.google.com/drive/folders/1vkDKg2YbJxSy3FUreOaBwZzYGzUmjlzI)
 - [Read the submission guide](SUBMISSION.md)
 - [Browse the source on GitHub](https://github.com/Brigoliboon/leaf-docs) or [download the source ZIP](https://drive.google.com/file/d/1Yo_qM60mxamlUgGvRWi_KoKxHWG6Gdan/view)

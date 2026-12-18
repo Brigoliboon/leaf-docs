@@ -2,6 +2,8 @@
 
 **Boon Jefferson S. Brigoli** · [Live editor](https://leaf.boonbrigoli.site/) · [Source repository](https://github.com/Brigoliboon/leaf-docs)
 
+[Leaf Forest branding and editor design in Figma](https://www.figma.com/design/fs48lKhUgEIxjp78R0tVur/Leaf-%E2%80%94-Forest-%C2%B7-Brand---Editor?node-id=0-1&t=waYGkJfNzVrgIOW0-0)
+
 ## Review in one browser tab
 
 No credentials are required. Use synthetic content. Each independent browser session starts a separate workspace.
