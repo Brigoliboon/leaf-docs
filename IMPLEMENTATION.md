@@ -8,7 +8,7 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 - `src/lib/` holds editor configuration, the Supabase client and their tests.
 - `docs/` holds the design, development guides and AI workflow record.
 
-**Status (18 Dec 2026)** — M1 and M2 merged in [PR #1](https://github.com/Brigoliboon/leaf-docs/pull/1). The owner-only preview shows the foundation screen. M3 is implemented and verified through the API. M4 will connect the browser editor.
+**Status (18 Dec 2026)** — M1 through M3 are merged. The M4 workspace and editor passed local checks against Supabase. M5 adds text import, profile switching and sharing. The owner-only deployment still shows the foundation screen.
 
 ---
 
@@ -41,11 +41,11 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 
 ## M4 — Workspace and editor
 
-- [ ] Show the active profile and separate owned and shared lists with loading, empty and error states (FR-1, FR-2).
-- [ ] Create, rename and reopen a document by ID (FR-3, FR-4, FR-6).
-- [ ] Connect Tiptap, the toolbar and keyboard controls. Reopen a document containing every supported format (FR-5, NFR-2).
-- [ ] Save title and body together. Show pending, saved and failed states. Retry without losing edits (FR-6, FR-7).
-- [ ] Handle a conflict in two tabs and require confirmation before discarding a draft (FR-8, NFR-3).
+- [x] Show the active profile and separate owned and shared lists with loading, empty and error states (FR-1, FR-2).
+- [x] Create, rename and reopen a document by ID (FR-3, FR-4, FR-6).
+- [x] Connect Tiptap, the toolbar and keyboard controls. Reopen a document containing every supported format (FR-5, NFR-2).
+- [x] Save title and body together. Show pending, saved and failed states. Retry without losing edits (FR-6, FR-7).
+- [x] Handle a conflict in two tabs and require confirmation before discarding a draft (FR-8, NFR-3).
 
 ## M5 — File import and sharing
 
@@ -82,6 +82,7 @@ Work through M1 to M9 in order. Tick individual items when verified. The IDs poi
 
 ## Progress log
 
+- **2026-12-18** — M4 on `feat/m4-workspace-editor`. `npm run check` passed lint, type checking, 14 offline tests and static export. Both [Chromium workflows](tests/workspace.e2e.ts) passed twice against Supabase after fixing title focus. Verified formatted refresh, manual retry, typing during save, confirmed conflict recovery and [phone navigation](docs/images/drawer.png) (FR-1 through FR-8, NFR-1 through NFR-3). Profile switching remains in M5.
 - **2026-12-18** — M3 on `feat/m3-persistence`. Applied [the migration](supabase/migrations/20261218040925_leaf_persistence.sql). After anonymous sign-in was enabled, two independent sessions verified persistence, grants, denial and competing writes with `npm run test:db`. Browser refresh remains an M4 check (FR-1, FR-6, FR-8, FR-11 through FR-13).
 
 - **2026-12-18** — Expanded the foundation checklist into tasks with requirement IDs. Reviewed the Supabase project and found anonymous sign-in disabled. The database remains unchanged (M3, FR-1).
