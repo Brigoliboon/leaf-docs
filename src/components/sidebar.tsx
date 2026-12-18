@@ -1,13 +1,6 @@
 import Image from "next/image";
-import {
-  Upload,
-  ChevronsUpDown,
-  FileText,
-  Plus,
-  Search,
-  X,
-} from "lucide-react";
-import { useState } from "react";
+import { Upload, FileText, Plus, Search, X } from "lucide-react";
+import { useRef, useState } from "react";
 import mark from "@/app/icon.svg";
 import type { Profile, Summary } from "@/lib/documents";
 import { filterDocuments, formatTime, initials } from "@/lib/workspace";
@@ -36,6 +29,7 @@ export function Sidebar({
   onClose,
 }: Props) {
   const [query, setQuery] = useState("");
+  const profileDialog = useRef<HTMLDialogElement>(null);
   const { owned, shared } = filterDocuments(documents, actor.id, query);
   function section(label: string, items: Summary[], empty: string) {
     return (
@@ -121,28 +115,65 @@ export function Sidebar({
         {section("Shared with me", shared, "No one has shared a document yet.")}
       </div>
       <div className="landscape" aria-hidden="true" />
-      <label className="profile">
-        <span className="avatar">{initials(actor.display_name)}</span>
-        <div>
-          {actor.display_name}
-          <small>Switch demo profile</small>
-        </div>
-        <ChevronsUpDown className="ml-auto" />
-        <select
-          aria-label="Switch demo profile"
-          value={actor.id}
-          onChange={(e) => {
-            const p = profiles.find((item) => item.id === e.target.value);
-            if (p) onSwitch(p);
-          }}
+      <div className="profile">
+        <button
+          className="profile-trigger"
+          aria-label={`Switch demo profile, currently ${actor.display_name}`}
+          onClick={() => profileDialog.current?.showModal()}
         >
-          {profiles.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.display_name}
-            </option>
-          ))}
-        </select>
-      </label>
+          <span className="avatar">{initials(actor.display_name)}</span>
+          <span>
+            {actor.display_name}
+            <small>Switch demo profile</small>
+          </span>
+        </button>
+      </div>
+      <dialog
+        className="profile-dialog"
+        ref={profileDialog}
+        aria-label="Switch demo profile"
+        onClick={(event) => {
+          if (event.target === profileDialog.current)
+            profileDialog.current.close();
+        }}
+      >
+        <div className="profile-dialog-card">
+          <div className="profile-dialog-heading">
+            <div>
+              <h2>Switch demo profile</h2>
+              <p>Local prototype · Changes stay in this browser.</p>
+            </div>
+            <button
+              aria-label="Close profile switcher"
+              onClick={() => profileDialog.current?.close()}
+            >
+              <X />
+            </button>
+          </div>
+          <div className="profile-options">
+            {profiles.map((profile) => {
+              const current = profile.id === actor.id;
+              return (
+                <div className="profile-option" key={profile.id}>
+                  <span className="avatar">
+                    {initials(profile.display_name)}
+                  </span>
+                  <span className="grow">{profile.display_name}</span>
+                  <button
+                    disabled={current}
+                    onClick={() => {
+                      profileDialog.current?.close();
+                      onSwitch(profile);
+                    }}
+                  >
+                    {current ? "Current" : "Switch"}
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </dialog>
     </aside>
   );
 }

@@ -246,8 +246,15 @@ test("imports literal text and grants a teammate edit access", async ({
   );
   await page.screenshot({ path: info.outputPath("share.png") });
   await button(page, "Close sharing").click();
-  const change = (label: string) =>
-    nav.getByRole("combobox").selectOption({ label });
+  const change = async (label: string) => {
+    await nav.getByRole("button", { name: /Switch demo profile/ }).click();
+    const dialog = page.getByRole("dialog", { name: "Switch demo profile" });
+    await dialog
+      .locator(".profile-option")
+      .filter({ hasText: label })
+      .getByRole("button")
+      .click();
+  };
   await change("Jamie Chen");
   await expect(
     nav

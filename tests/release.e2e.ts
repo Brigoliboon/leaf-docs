@@ -86,9 +86,15 @@ for (const width of [1280, 320]) {
     await menu();
     await tabTo(
       page,
-      page.getByRole("combobox", { name: "Switch demo profile" }),
+      page.getByRole("button", { name: /Switch demo profile/ }),
     );
-    await press("ArrowDown");
+    await press("Enter");
+    await page
+      .getByRole("dialog", { name: "Switch demo profile" })
+      .locator(".profile-option")
+      .filter({ hasText: "Jamie Chen" })
+      .getByRole("button")
+      .press("Enter");
     await expect(page.getByText("Editor", { exact: true })).toBeVisible();
     await tabTo(page, body);
     await press("Control+End");
