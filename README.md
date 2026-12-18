@@ -1,23 +1,30 @@
 # Leaf
 
-Write an agenda, share it with a teammate and come back to the same document.
+Leaf is a browser editor for small teams. Start an agenda, turn the action items into a numbered list and reopen the same formatted document after a refresh.
 
-Leaf is a browser editor for small teams. The first release will let a writer start with a blank page or a text file, format it and grant someone else permission to edit. A reviewer will be able to switch between three simulated teammates in one browser.
-
-**Current build** — [PR #1](https://github.com/Brigoliboon/leaf-docs/pull/1) added the foundation. You can run the preview and tests without a database. M3 adds a tested Supabase backend. The editor UI, file import and sharing controls are still open in the [implementation checkpoints](IMPLEMENTATION.md).
+**Current build** — M4 connects the editor to Supabase. The active demo profile is Alex Rivera. Text import, profile switching and sharing controls are [next in M5](IMPLEMENTATION.md).
 
 ## Features
 
 | Workflow | First release | Current status |
 |---|---|---|
-| Write | Create, rename, format and reopen a document | Schema and API tested. UI pending |
+| Write | Create, rename, format and reopen a document | Working in the editor |
 | Import | Turn a UTF-8 `.txt` file up to 256 KiB into editable paragraphs | Planned for M5 |
-| Share | Grant edit access and switch between owned and shared lists | Permissions tested. UI pending |
-| Save | Keep formatting across refresh and detect stale saves | Persistence and competing writes tested |
+| Share | Grant edit access and switch between owned and shared lists | Lists working. Grant and switch controls planned for M5 |
+| Save | Keep formatting across refresh and detect stale saves | Manual save, retry and conflict recovery working |
 
 ## App preview
 
-The current home page displays **A fresh page for your team** and an early preview notice. The initial deployment is owner-only. Run the same screen locally with the commands below. A public reviewer link will follow the release checks in M7.
+![Leaf editor showing a saved launch brief, the formatting toolbar and the document list](docs/images/desktop.png)
+
+[Phone editor](docs/images/mobile.png) · [Document drawer](docs/images/drawer.png)
+
+1. Choose **New document**, type the title, then press Enter to write.
+2. Format a heading, add a list and choose **Save** or press Ctrl+S (⌘S on Mac). Wait for **Saved** before refreshing.
+3. Use the sidebar to reopen the document. Press **/** outside a text field to search. On a phone, tap the top-left panel icon to open the drawer.
+4. To check conflict handling, open the same document URL in two tabs. Edit both and save the first. The second tab keeps its draft and offers **Reload latest**. Copy any edits you need before confirming.
+
+The document URL identifies a document inside your browser workspace. Access depends on the session. Clearing site data can lose access. A public reviewer URL is pending M7.
 
 ## Stack
 
@@ -26,18 +33,18 @@ The current home page displays **A fresh page for your team** and an early previ
 | Browser app | Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4 |
 | Rich text | Tiptap 3 StarterKit with structured JSON |
 | Backend | Supabase Auth and PostgreSQL |
-| Tests | Vitest, ESLint and TypeScript |
+| Tests | Vitest, Playwright, ESLint and TypeScript |
 | Delivery | GitHub Actions for CI, Next.js static export on Cloudflare-backed Sites |
 
 ## Architecture
 
-The browser loads a static build. The planned editor will use a Supabase session to load documents and submit edits. Postgres will check the active profile, access grant and revision on each save.
+The browser loads a static build. The editor uses a Supabase session to load documents and submit edits. Postgres checks the active profile, access grant and revision on each save.
 
 ```mermaid
 flowchart LR
     A["Next.js export"] --> B["Browser"]
-    B -.->|Anonymous sign-in| C["Supabase Auth"]
-    B -.->|Document API| D["Postgres functions"]
+    B -->|Anonymous sign-in| C["Supabase Auth"]
+    B -->|Document API| D["Postgres functions"]
     D --> E[("Profiles, documents, grants")]
 ```
 
@@ -49,7 +56,9 @@ See the [system design](docs/DESIGN.md#architecture-overview), [access matrix](d
 leaf-docs/
 ├── src/
 │   ├── app/                # Pages, layout, icons and styles
+│   ├── components/         # Sidebar, editor and toolbar
 │   └── lib/                # Editor schema, Supabase client and tests
+├── tests/                  # Browser workflows
 ├── supabase/migrations/    # Schema, permissions and functions
 ├── docs/                   # Design, setup, delivery and AI notes
 ├── .github/workflows/      # Continuous integration
@@ -63,14 +72,18 @@ leaf-docs/
 
 ## Getting started
 
-Use Node.js 24 and npm. From the repository root run
+Use Node.js 24, npm and a Supabase project. Enable anonymous sign-ins and apply the [M3 migration](supabase/migrations/20261218040925_leaf_persistence.sql) once. Follow [Supabase setup](docs/LOCAL_DEV.md#2-configure-the-browser-client) for details.
 
 ```bash
 npm ci
+test -f .env.local || cp .env.example .env.local
+# Fill in the project URL and publishable key in .env.local.
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). No account or environment file is required for this preview. Run the full check with `npm run check`. For the live backend check, follow [Supabase setup](docs/LOCAL_DEV.md#2-configure-the-browser-client) and run `npm run test:db`. This creates synthetic data in the configured project.
+Open [localhost:3000](http://localhost:3000). Leaf creates an anonymous workspace on first visit. No reviewer login is required.
+
+Run `npm run check` for the offline suite and production build. The [database and browser tests](docs/LOCAL_DEV.md#3-run-checks) create synthetic data in the configured project.
 
 ## CI/CD
 
@@ -94,7 +107,7 @@ Read [AGENTS.md](AGENTS.md). Pick the next unchecked item, work on a short-lived
 
 ## Privacy
 
-Use synthetic documents. The three demo profiles simulate teammates within one browser session. Anyone with access to that session can switch between them. Never put a privileged key in browser configuration.
+Use synthetic documents. The three demo profiles simulate teammates within one browser session. All three profiles share one security boundary. Never put a privileged key in browser configuration.
 
 ## Author
 

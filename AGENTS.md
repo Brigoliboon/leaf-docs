@@ -19,8 +19,8 @@ Leaf is a browser editor for creating, importing and sharing formatted documents
 |---|---|
 | `src/app/` | Next.js pages, global styles, metadata and brand assets |
 | `src/lib/` | Editor schema, browser client, shared logic and colocated tests |
-| `src/components/` | Planned reusable controls and editor components |
-| `supabase/migrations/` | Planned ordered SQL changes |
+| `src/components/` | Workspace navigation, editor and formatting toolbar |
+| `supabase/migrations/` | Ordered SQL changes |
 | `docs/` | Design, development, release and AI notes |
 | `.github/workflows/` | GitHub Actions |
 
@@ -29,7 +29,7 @@ Leaf is a browser editor for creating, importing and sharing formatted documents
 - **App** — Next.js App Router, React, strict TypeScript and Tailwind CSS. Keep the static export working.
 - **Editor** — Tiptap StarterKit. Use the configured extensions in `src/lib/editor.ts` for editing and schema tests.
 - **Backend** — Supabase Auth, Postgres and the JavaScript client. Keep access decisions in the database.
-- **Tools** — Node.js 24 in CI, npm with the committed lockfile, ESLint and Vitest.
+- **Tools** — Node.js 24 in CI, npm with the committed lockfile, ESLint, Vitest and opt-in Playwright tests.
 
 ## Sequential workflow
 

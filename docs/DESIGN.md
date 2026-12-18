@@ -2,14 +2,14 @@
 
 The [requirements](../REQUIREMENTS.md) define the product. This note explains how one document moves through the system and where access is checked.
 
-**Implemented through M3** — The [migration](../supabase/migrations/20261218040925_leaf_persistence.sql) defines the schema and six RPCs. The [document store](../src/lib/documents.ts) connects them to Supabase Auth. Browser flows below are planned for M4–M5.
+**Implemented through M4** — The [migration](../supabase/migrations/20261218040925_leaf_persistence.sql) defines the schema and six RPCs. The [document store](../src/lib/documents.ts) connects them to Supabase Auth. The [workspace](../src/app/page.tsx) opens as Alex Rivera. M5 adds import, grants and profile switching to the UI.
 
 ## Architecture overview
 
 ```mermaid
 flowchart LR
     Host["Static host"] -->|Next.js export| Browser["Browser"]
-    subgraph Planned["Document workflow"]
+    subgraph Workspace["Document workflow"]
         Editor["Tiptap editor"]
         Auth["Supabase Auth"]
         RPC["Postgres functions"]
@@ -141,14 +141,15 @@ The [editor configuration](../src/lib/editor.ts) supports headings 1–3, bold, 
 }
 ```
 
-Check the file extension and byte length before decoding. Decode UTF-8 strictly, normalize line endings and create a paragraph for each line. Keep blank lines. Treat `<b>Hello</b>` as literal characters. Call the same create operation as a blank draft after conversion. The original file is discarded. Validate the resulting structure and size again at the database boundary (FR-9, FR-10).
+**Planned for M5** — Check the file extension and byte length before decoding. Decode UTF-8 strictly, normalize line endings and create a paragraph for each line. Keep blank lines. Treat `<b>Hello</b>` as literal characters. Call the same create operation as a blank draft after conversion. The original file is discarded. Validate the resulting structure and size again at the database boundary (FR-9, FR-10).
 
 ## 6. Browser behavior
 
-- **Workspace** — Show the active profile and last saved time. Clear the previous profile's document state on a switch. Ignore late responses for an earlier profile.
-- **Editor** — Keep the title, save status and sharing action near the toolbar. Use Inter, forest green, charcoal and an off-white workspace. Collapse navigation at narrow widths.
-- **Save** — Begin with manual save. Keep later edits dirty when an earlier request finishes. Warn before switching away from unsaved work. Failed requests retain the draft.
-- **Sharing** — Show existing recipients. Switch to the recipient to demonstrate access, then to the third profile to verify denial. Check the same rules through the API.
+- **Workspace** — Open the accessible document named by `?doc=` or the most recently saved document when no ID is supplied. The URL conveys no permission. The sidebar filters summaries locally. The phone drawer uses a native dialog.
+- **Editor** — The [editor](../src/components/editor.tsx) keeps title and body edits local. The toolbar uses the active Tiptap selection. Focus mode moves Save to the footer.
+- **Save** — Each edit advances a local counter. A successful write acknowledges only the counter captured when the request began. Later edits remain unsaved. The [reducer](../src/lib/workspace.ts) keeps a conflict visible even if the writer continues typing. Reopening resets editor history after the read succeeds.
+- **Recovery** — Confirm before replacing an unsaved draft. The browser can warn before leaving the page. Unsaved work lives in memory and may be lost if the tab closes. Use Save before leaving.
+- **Sharing in M5** — Show existing recipients. Switch to the recipient to demonstrate access, then to the third profile to verify denial. Check the same rules through the API.
 
 ## 7. Open decisions
 

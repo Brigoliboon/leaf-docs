@@ -1,6 +1,6 @@
 # Leaf — AI workflow
 
-This note covers the foundation through M3. [Implementation checkpoints](../IMPLEMENTATION.md) track work that still needs verification.
+This note covers the foundation through M4. [Implementation checkpoints](../IMPLEMENTATION.md) track work that still needs verification.
 
 ## 1. How the work was divided
 
@@ -18,17 +18,23 @@ Codex generated the project files and tested the proposed rich-text format befor
 | GitHub rejected the first push | Boon updated connector access. Codex confirmed write permission, pushed the branch and verified CI. |
 | The initial docs were too brief | Boon pointed Codex to SignalScape. Codex used its requirements, checkpoints and contributor guides as the reference for this revision. |
 
-## 3. Verification
+## 3. Foundation verification
 
 - [Foundation CI](https://github.com/Brigoliboon/leaf-docs/actions/runs/50219873276) passed on `64a70a3`. Local checks passed lint, TypeScript, five tests and the static build.
 - Two tests reconstructed headings and formatted text inside different list types. One rejected an unsupported node. Two checked missing Supabase settings.
 - Codex checked 11 local asset references. The Sites helper was unavailable, so Codex used the Site's Git remote and a clean build for the owner-only preview. The host reported success.
-- The Supabase project and publishable key were verified separately. The last settings check found anonymous sign-in disabled. No database writes were tested.
-- Browser usability and public reviewer access remain unverified.
-
+- The Supabase project and publishable key were verified separately. At this stage anonymous sign-in was disabled. M3 covers the subsequent database tests.
 
 ## 4. M3 persistence and permissions
 
 Boon enabled anonymous sign-ins after Codex reproduced a disabled-provider error. Codex wrote the migration, applied it via the Supabase connector and exercised the document store using a publishable key. The test restored a session in a second client, checked repeated grants and denied access, and raced two edits against one revision. One succeeded and the other returned a conflict.
 
 Supabase flagged the three policies for allowing anonymous identities under the authenticated role. This is intentional for demo workspaces. All three tables have RLS and no direct client CRUD grants. The private helpers enforce workspace isolation explicitly. The advisor also flagged password leak protection, which this passwordless demo does not exercise, and two newly created indexes with no observed usage.
+
+## 5. M4 workspace and editor
+
+Boon selected the Forest design after comparing three HTML prototypes and asked for a simpler interface on smaller screens. Codex adapted the layout to the working editor. The navigation drawer keeps the page width available for writing. Import and sharing controls wait for M5. The leaf-and-pen SVG was redrawn from the Figma preview when export was rate-limited.
+
+Codex added [browser tests](../tests/workspace.e2e.ts) for formatting, save, refresh, retry and a two-tab conflict. A repeat run caught the first paragraph landing in the title when typing immediately after Enter. Tiptap delayed focus until the next frame. The editor now focuses the body immediately. A separate test held a save request open, typed more text and checked that a second save was still required.
+
+The screenshots use synthetic content and Chromium viewports. Physical phone testing and access to a public reviewer deployment remain open.
