@@ -1,8 +1,17 @@
 # Leaf
 
-[Open the live editor](https://leaf.boonbrigoli.site/) · [Submission guide](SUBMISSION.md)
-
 Leaf is a browser editor for small teams. Start an agenda, turn the action items into a numbered list and reopen the same formatted document after a refresh.
+
+## Reviewer links
+
+- [Open the live editor](https://leaf.boonbrigoli.site/)
+- [Browse the Google Drive submission folder](https://drive.google.com/drive/folders/1vkDKg2YbJxSy3FUreOaBwZzYGzUmjlzI)
+- [Read the submission guide](SUBMISSION.md)
+- [Browse the source on GitHub](https://github.com/Brigoliboon/leaf-docs) or [download the source ZIP](https://drive.google.com/file/d/1Yo_qM60mxamlUgGvRWi_KoKxHWG6Gdan/view)
+- [View desktop and mobile screenshots](https://drive.google.com/drive/folders/1T5nWal7kdjzvdtLN8VwIN92RJJ43Df4G)
+- [Read the architecture note](docs/DESIGN.md) and [AI workflow note](docs/AI_WORKFLOW.md)
+
+## Try the demo
 
 **Demo access** — No signup is needed. Leaf creates three profiles in one browser workspace. Use the same tab for this [sharing walkthrough](#try-import-and-sharing). Use synthetic documents.
 
